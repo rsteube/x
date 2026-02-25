@@ -412,6 +412,15 @@ func wrap(m Method, s string, limit int, breakpoints string) string {
 					// it as part of the word.
 					word.WriteRune(r)
 					wordLen++
+
+					if wordLen == limit {
+						// Hardwrap the word if it's too long
+						addWord()
+					}
+
+					if curWidth+wordLen+spaceWidth > limit {
+						addNewline()
+					}
 				} else {
 					addWord()
 					buf.WriteRune(r)

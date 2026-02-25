@@ -351,3 +351,8 @@ func BenchmarkWrap(b *testing.B) {
 		_ = ansi.Wrap(input, limit, "")
 	}
 }
+
+func TestEdgeCase(t *testing.T) {
+	s := ansi.Wrap("one two, tr", len("one two"), ",")
+	println(s)
+}
